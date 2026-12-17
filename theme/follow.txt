@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/MarketAthlete/marketathlete.github.io/main/src/data/site.ts

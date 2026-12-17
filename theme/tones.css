@@ -1,0 +1,11 @@
+/* The porch's own tones, taken by scripts/follow-porch.py from
+   https://raw.githubusercontent.com/MarketAthlete/marketathlete.github.io/main/src/data/site.ts
+   Do not edit by hand: run the script again. */
+:root {
+  --tone-primary: #d63c1a;
+  --tone-deep: #4f170b;
+  --tone-mid: #a32e14;
+  --tone-tint: #feece7;
+  --tone-on-dark: #ff7752;
+  --tone-on-dark-soft: #ffb399;
+}
