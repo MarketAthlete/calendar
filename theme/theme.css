@@ -71,3 +71,53 @@
 .cal-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .cal .cal-intro { padding-top: calc(var(--ribbon-h) - 4.5rem + 1.25rem); }
 .cal h1, .cal h2, .cal h3 { font-weight: 400; }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: the week chalked on a board (Dec 28, 2026). Iron by night and steel by day, as the house is;
+   the rows ruled in chalk; Archivo wide for names and condensed for times; and beside the next session a small pilot
+   light, the only cyan on the page apart from the focus ring. The ground and ink values are the house's own. Drawn new:
+   chalk-across.svg, chalk-down.svg, week.svg. Nothing moves. */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif; --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif; --cal-radius: 3px;
+  --ground: #e7eaec; --surface: #f5f6f7; --rule: #c2c5c7; --ink: #1a1d20; --ink-soft: #434649; --accent: var(--tone-mid); --accent-ink: var(--tone-deep); --pilot: #0b6f87; --chalk: #6d7174; }
+:root[data-theme="dark"] { --ground: #15120f; --surface: #201b17; --rule: #413d39; --ink: #efe9df; --ink-soft: #bfbab1; --accent: var(--tone-on-dark); --accent-ink: var(--tone-on-dark-soft); --pilot: #3bc0df; --chalk: #a8a298; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --ground: #15120f; --surface: #201b17; --rule: #413d39; --ink: #efe9df; --ink-soft: #bfbab1; --accent: var(--tone-on-dark); --accent-ink: var(--tone-on-dark-soft); --pilot: #3bc0df; --chalk: #a8a298; } }
+html body.cal-body { font-size: 1.0625rem; line-height: 1.6; }
+.cal-body :focus-visible { outline-color: var(--pilot); border-radius: 3px; }
+.cal-body .cal-ribbon { display: none; }
+.cal-body .cal-top { border-bottom: 1px solid var(--rule); }
+.cal-body .cal-top-in { padding: 0.5rem clamp(1rem, 4vw, 2.5rem); min-height: 3.75rem; }
+.cal-body .cal-brand { font-weight: 800; font-stretch: 110%; font-size: 1.1rem; }
+.cal-body .cal-nav a { font-stretch: 85%; font-weight: 500; font-size: 1.05rem; }
+.cal-body .cal-kicker { display: none; }
+.cal-event-page .cal-kicker { display: block; text-transform: none; letter-spacing: 0; font-stretch: 78%; font-weight: 500; font-size: 1.05rem; }
+.cal-body .cal-intro { padding: 3rem 0 2.25rem; }
+.cal-body .cal h1 { font-weight: 800; font-stretch: 125%; font-size: clamp(2.3rem, 7.4vw, 4.5rem); line-height: 1; letter-spacing: -0.01em; margin-bottom: 1.25rem; max-width: 9em; }
+.cal-body .cal h2 { font-weight: 800; font-stretch: 125%; font-size: 1.45rem; letter-spacing: -0.01em; }
+
+/* The board: a chalk line round it, a chalk line between the rows. */
+.cal-body .cal-board { position: relative; background: var(--surface); border: 0; padding: clamp(1.25rem, 3vw, 2rem); }
+.cal-body .cal-board::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--chalk);
+  -webkit-mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat, url("chalk-across.svg") 0 100% / 100% 8px no-repeat, url("chalk-down.svg") 0 0 / 8px 100% no-repeat, url("chalk-down.svg") 100% 0 / 8px 100% no-repeat;
+  mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat, url("chalk-across.svg") 0 100% / 100% 8px no-repeat, url("chalk-down.svg") 0 0 / 8px 100% no-repeat, url("chalk-down.svg") 100% 0 / 8px 100% no-repeat; }
+.cal-body .cal-subscribe { background: transparent; border: 0; padding: 1.5rem 0 0; }
+.cal-body .cal-chip { border-radius: 3px; font-stretch: 85%; font-weight: 500; }
+.cal-body .cal-tag { border-radius: 3px; font-stretch: 80%; font-weight: 500; background: transparent; }
+.cal-body .cal-day { font-weight: 800; font-stretch: 125%; font-size: 1.1rem; margin: 2rem 0 0; border-bottom: 0; }
+.cal-body .cal-items { gap: 0; }
+.cal-body .cal-item { position: relative; background: transparent; border: 0; border-radius: 0; padding: 1.15rem 0 1.15rem 1.6rem; grid-template-columns: 11rem 1fr; }
+.cal-body .cal-item::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--chalk); -webkit-mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat; mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat; }
+.cal-body .cal-item .cal-time { font-stretch: 75%; font-weight: 600; font-size: 1.35rem; line-height: 1.2; }
+.cal-body .cal-own { font-stretch: 80%; font-weight: 500; font-size: 0.95rem; }
+.cal-body .cal-title { font-weight: 700; font-stretch: 112%; font-size: 1.15rem; }
+
+/* The pilot light: beside the next session, or beside the line that says nothing is published yet. */
+.cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child::after, .cal-body .cal-list > .cal-empty::before { content: ""; position: absolute; left: 0.2rem; top: 1.75rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--pilot); box-shadow: 0 0 0.7rem 0.1rem color-mix(in srgb, var(--pilot) 60%, transparent); }
+/* An empty board: the week ruled out in seven, and nothing written on it. */
+.cal-body .cal-list > .cal-empty { position: relative; margin: 1.75rem 0 0; padding: 1.25rem 0 8.5rem 1.6rem; max-width: none; color: var(--ink); font-size: 1.15rem; }
+.cal-body .cal-list > .cal-empty::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6.5rem; background: var(--chalk); opacity: 0.55;
+  -webkit-mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat, url("chalk-across.svg") 0 100% / 100% 8px no-repeat, url("week.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("chalk-across.svg") 0 0 / 100% 8px no-repeat, url("chalk-across.svg") 0 100% / 100% 8px no-repeat, url("week.svg") 0 0 / 100% 100% no-repeat; }
+.cal-body .cal-facts { background: var(--surface); border: 0; border-left: 3px solid var(--accent); }
+@media (max-width: 40rem) { .cal-body .cal-item { grid-template-columns: 1fr; } .cal-body .cal-list > .cal-day:first-child + .cal-items > .cal-item:first-child::after { top: 1.6rem; } }
+@media print { .cal-body .cal-board::before { display: none; } }
